@@ -349,7 +349,12 @@ function! s:apply_style() abort
     set laststatus=2
     set statusline=%!StatuslineRender()
   endif
-  redraw!
+  " apply_style() also runs while the plugin loads, i.e. before Vim enters the
+  " alternate screen; a redraw! there paints the main screen and leaves
+  " residue in the terminal after exit. Only redraw once Vim has started.
+  if v:vim_did_enter
+    redraw!
+  endif
 endfunction
 
 function! StatuslineToggle() abort
